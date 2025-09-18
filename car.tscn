@@ -1,0 +1,46 @@
+[gd_scene load_steps=6 format=3 uid="uid://7nnoxq3ixlj2"]
+
+[ext_resource type="PackedScene" uid="uid://b1gtabb4kjkxt" path="res://car/sedan.glb" id="1_7822p"]
+[ext_resource type="Script" uid="uid://cael8akp3memg" path="res://car.gd" id="1_uoj53"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_24jkt"]
+bounce = 0.1
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_24jkt"]
+radius = 1.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_7822p"]
+radius = 1.0
+height = 2.0
+
+[node name="Car" type="Node3D"]
+script = ExtResource("1_uoj53")
+
+[node name="Ball" type="RigidBody3D" parent="."]
+visible = false
+physics_material_override = SubResource("PhysicsMaterial_24jkt")
+gravity_scale = 5.0
+angular_damp = 5.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ball"]
+shape = SubResource("SphereShape3D_24jkt")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ball"]
+mesh = SubResource("SphereMesh_7822p")
+
+[node name="Model" parent="." instance=ExtResource("1_7822p")]
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, 0, -1, 0)
+
+[node name="body" parent="Model" index="0"]
+transform = Transform3D(-1, 0, -8.742276e-08, 0, 1, 0, 8.742276e-08, 0, -1, 0, 0.14999998, -0.025)
+
+[node name="RayCast3D" type="RayCast3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.100000024, 0)
+
+[node name="Pivot" type="Marker3D" parent="."]
+transform = Transform3D(0.9999999, -1.4393418e-08, -3.8567016e-09, -2.3682787e-16, 0.9659258, 0.258819, 0, -0.25881904, 0.9659259, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Pivot"]
+transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 0, 4)
+
+[editable path="Model"]
